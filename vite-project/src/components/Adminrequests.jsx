@@ -6,14 +6,15 @@ const AdminRequests = () => {
   const [requests, setRequests] = useState([]);
   const [filteredRequests, setFilteredRequests] = useState([]);
   const [staffList, setStaffList] = useState([]);
-  const [statusFilter, setStatusFilter] = useState(""); // "" means all
+  const [statusFilter, setStatusFilter] = useState("");
 
-  // Fetch all requests and staff list
   useEffect(() => {
     const fetchRequests = async () => {
       try {
         const res = await axios.get("http://localhost:3000/requests/all", {
-          headers: { Authorization: `Bearer ${sessionStorage.getItem("token")}` },
+          headers: {
+            Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+          },
         });
         setRequests(res.data.requests || []);
         setFilteredRequests(res.data.requests || []);
@@ -25,7 +26,9 @@ const AdminRequests = () => {
     const fetchStaff = async () => {
       try {
         const res = await axios.get("http://localhost:3000/auth?role=staff", {
-          headers: { Authorization: `Bearer ${sessionStorage.getItem("token")}` },
+          headers: {
+            Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+          },
         });
         setStaffList(res.data.users || []);
       } catch (err) {
@@ -37,13 +40,9 @@ const AdminRequests = () => {
     fetchStaff();
   }, []);
 
-  // Filter requests whenever statusFilter changes
   useEffect(() => {
-    if (!statusFilter) {
-      setFilteredRequests(requests);
-    } else {
-      setFilteredRequests(requests.filter((r) => r.status === statusFilter));
-    }
+    if (!statusFilter) setFilteredRequests(requests);
+    else setFilteredRequests(requests.filter((r) => r.status === statusFilter));
   }, [statusFilter, requests]);
 
   const handleAssign = async (requestId, staffId) => {
@@ -51,13 +50,19 @@ const AdminRequests = () => {
       const res = await axios.put(
         `http://localhost:3000/requests/assign/${requestId}`,
         { staffId },
-        { headers: { Authorization: `Bearer ${sessionStorage.getItem("token")}` } }
+        {
+          headers: {
+            Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+          },
+        }
       );
       toast.success(res.data.message);
 
       setRequests((prev) =>
         prev.map((r) =>
-          r._id === requestId ? { ...r, assignedTo: res.data.request.assignedTo } : r
+          r._id === requestId
+            ? { ...r, assignedTo: res.data.request.assignedTo }
+            : r
         )
       );
     } catch (err) {
@@ -67,64 +72,116 @@ const AdminRequests = () => {
 
   return (
     <div className="max-w-7xl mx-auto p-6">
-      <h1 className="text-4xl font-bold mb-6 text-rose-700">All Requests</h1>
+      {/* Title */}
+      <h1 className="text-4xl font-bold mb-6 text-cyan-700">
+        All Requests
+      </h1>
 
       {/* Filter */}
       <div className="mb-6 flex items-center gap-4">
-        <label className="font-medium text-gray-700">Filter by Status:</label>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="border rounded-lg px-3 py-2 focus:ring-2 focus:ring-rose-400 outline-none"
-        >
-          <option value="">All</option>
-          <option value="pending">Pending</option>
-          <option value="in-progress">In Progress</option>
-          <option value="completed">Completed</option>
-        </select>
+        <label className="font-medium text-cyan-700">
+          Filter by Status:
+        </label>
+
+        <div className="relative">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="
+              appearance-none
+              bg-cyan-50
+              border border-cyan-300
+              rounded-xl
+              px-4 py-2 pr-10
+              text-cyan-700
+              focus:outline-none
+              focus:ring-2 focus:ring-cyan-400
+            "
+          >
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none">
+            ▼
+          </span>
+        </div>
       </div>
 
       {filteredRequests.length === 0 ? (
-        <p className="text-gray-500 text-center py-10">No requests found.</p>
+        <p className="text-cyan-600 text-center py-10">
+          No requests found.
+        </p>
       ) : (
         <div className="grid md:grid-cols-2 gap-6">
           {filteredRequests.map((req) => (
             <div
               key={req._id}
-              className="bg-white shadow-xl rounded-2xl overflow-hidden hover:scale-105 transform transition-all duration-300"
+              className="
+                bg-cyan-50/80
+                border border-cyan-200
+                backdrop-blur
+                shadow-lg
+                rounded-2xl
+                overflow-hidden
+                hover:shadow-2xl
+                hover:scale-[1.02]
+                transition
+              "
             >
               <img
                 src={req.image}
                 alt={req.title}
                 className="h-48 w-full object-cover"
               />
-              <div className="p-4">
-                <h2 className="text-xl font-semibold text-gray-800">{req.title}</h2>
-                <p className="text-gray-600 mt-1">{req.description}</p>
 
-                {/* Status Badge */}
-                <p className="mt-2">
+              <div className="p-4">
+                <h2 className="text-xl font-semibold text-cyan-800">
+                  {req.title}
+                </h2>
+
+                <p className="text-cyan-600 mt-1">
+                  {req.description}
+                </p>
+
+                {/* Status */}
+                <p className="mt-3">
                   Status:{" "}
                   <span
-                    className={`px-2 py-1 rounded-full text-white font-medium ${
+                    className={`px-3 py-1 rounded-full text-white text-sm font-semibold ${
                       req.status === "completed"
-                        ? "bg-green-500"
+                        ? "bg-teal-500"
                         : req.status === "in-progress"
-                        ? "bg-blue-500"
-                        : "bg-yellow-500"
+                        ? "bg-cyan-600"
+                        : "bg-cyan-400"
                     }`}
                   >
                     {req.status}
                   </span>
                 </p>
 
-                {/* Assign Staff */}
+                {/* Assign */}
                 <div className="mt-4 flex items-center gap-2">
-                  <span className="text-gray-500 font-medium">Assign to:</span>
+                  <span className="text-cyan-700 font-medium">
+                    Assign to:
+                  </span>
+
                   <select
                     value={req.assignedTo?._id || ""}
-                    onChange={(e) => handleAssign(req._id, e.target.value)}
-                    className="border rounded-lg px-2 py-1 focus:ring-2 focus:ring-rose-400 outline-none"
+                    onChange={(e) =>
+                      handleAssign(req._id, e.target.value)
+                    }
+                    className="
+                      bg-white
+                      border border-cyan-300
+                      rounded-lg
+                      px-3 py-1
+                      text-cyan-700
+                      focus:outline-none
+                      focus:ring-2 focus:ring-cyan-400
+                    "
                   >
                     <option value="">Select Staff</option>
                     {staffList.map((staff) => (

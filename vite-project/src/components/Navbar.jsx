@@ -1,7 +1,8 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const token = sessionStorage.getItem("token");
   const role = sessionStorage.getItem("role");
 
@@ -10,20 +11,38 @@ const Navbar = () => {
     navigate("/home");
   };
 
+  const isActive = (path) =>
+    location.pathname === path
+      ? "bg-cyan-500 text-white shadow-md scale-105"
+      : "bg-cyan-400/20 text-white hover:bg-cyan-400/40";
+
   return (
-    <nav className="sticky top-0 z-50 w-full h-20 bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 flex items-center justify-between px-6 shadow-lg">
-      
+    <nav
+      className="
+        sticky top-0 z-50 w-full h-20
+        px-8 flex items-center justify-between
+        bg-cyan-900/90 backdrop-blur-xl
+        border-b border-cyan-700/60
+        shadow-lg
+      "
+    >
       {/* Logo */}
-      <div className="text-white text-2xl font-bold tracking-wide">
+      <div
+        onClick={() => navigate("/home")}
+        className="
+          text-white text-3xl font-bold tracking-wide
+          cursor-pointer select-none
+          hover:scale-105 transition-transform
+        "
+      >
         Solver
       </div>
 
       {/* Navigation Links */}
-      <div className="flex gap-4 text-sm md:text-base">
-        {/* Home is always visible */}
+      <div className="flex items-center gap-3 text-sm md:text-base">
         <Link
           to="/home"
-          className="bg-white/90 text-rose-600 px-5 py-1.5 rounded-full hover:bg-white transition"
+          className={`px-5 py-2 rounded-full transition-all duration-300 ${isActive("/home")}`}
         >
           Home
         </Link>
@@ -32,56 +51,67 @@ const Navbar = () => {
           <>
             <Link
               to="/requests"
-              className="bg-white/90 text-rose-600 px-5 py-1.5 rounded-full hover:bg-white transition"
+              className={`px-5 py-2 rounded-full transition-all duration-300 ${isActive("/requests")}`}
             >
               Requests
             </Link>
+
             <Link
               to="/requests/completed"
-              className="bg-white/90 text-rose-600 px-5 py-1.5 rounded-full hover:bg-white transition"
+              className={`px-5 py-2 rounded-full transition-all duration-300 ${isActive("/requests/completed")}`}
             >
-              Completed Requests
+              Completed
             </Link>
           </>
         )}
 
         {role === "staff" && (
-          <>
-            <Link
-              to="/staff/requests"
-              className="bg-white/90 text-rose-600 px-5 py-1.5 rounded-full hover:bg-white transition"
-            >
-              Assigned Requests
-            </Link>
-          </>
+          <Link
+            to="/staff/requests"
+            className={`px-5 py-2 rounded-full transition-all duration-300 ${isActive("/staff/requests")}`}
+          >
+            Assigned Requests
+          </Link>
         )}
 
         {role === "admin" && (
-          <>
-            <Link
-              to="/admin/requests"
-              className="bg-white/90 text-rose-600 px-5 py-1.5 rounded-full hover:bg-white transition"
-            >
-              All Requests
-            </Link>
-          </>
+          <Link
+            to="/admin/requests"
+            className={`px-5 py-2 rounded-full transition-all duration-300 ${isActive("/admin/requests")}`}
+          >
+            All Requests
+          </Link>
         )}
       </div>
 
       {/* Auth Buttons */}
-      <div className="flex gap-3">
+      <div className="flex items-center gap-3">
         {!token ? (
           <>
             <Link
               to="/login"
-              className="bg-white text-rose-600 px-5 py-2 rounded-lg shadow hover:bg-rose-50 transition font-medium"
+              className="
+                px-5 py-2 rounded-full
+                bg-cyan-500 text-white font-semibold
+                shadow-md hover:shadow-cyan-400/40
+                hover:bg-cyan-400
+                transition-all duration-300
+                hover:scale-105
+              "
             >
               Login
             </Link>
 
             <Link
               to="/register"
-              className="border border-white text-white px-5 py-2 rounded-lg hover:bg-white hover:text-rose-600 transition font-medium"
+              className="
+                px-5 py-2 rounded-full
+                border border-cyan-400
+                text-white font-semibold
+                hover:bg-cyan-400/30
+                transition-all duration-300
+                hover:scale-105
+              "
             >
               Sign Up
             </Link>
@@ -89,7 +119,14 @@ const Navbar = () => {
         ) : (
           <button
             onClick={handleLogout}
-            className="bg-rose-700 hover:bg-rose-800 text-white px-5 py-2 rounded-lg shadow transition"
+            className="
+              px-5 py-2 rounded-full
+              bg-cyan-500 text-white font-semibold
+              shadow-md hover:shadow-cyan-400/40
+              hover:bg-cyan-400
+              transition-all duration-300
+              hover:scale-105
+            "
           >
             Logout
           </button>

@@ -13,10 +13,10 @@ import RequestDetails from "./components/RequestDetails";
 import CompletedRequests from "./components/CompletedRequests";
 import RequestForm from "./components/RequestForm";
 
-import StaffRequests from "./components/StaffRequests"; // Staff
-import AdminRequests from "./components/AdminRequests"; // Admin
+import StaffRequests from "./components/StaffRequests"; 
+import AdminRequests from "./components/AdminRequests"; 
 
-import PrivateRoute from "./components/PrivateRoute"; // Role-based route
+import PrivateRoute from "./components/PrivateRoute";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -28,9 +28,9 @@ const Main = () => {
 
       <BrowserRouter>
         <Routes>
-          {/* -------- ROUTES WITH NAVBAR + FOOTER -------- */}
+        
           <Route element={<HomeLayout />}>
-            {/* User */}
+            {/* this is user route */}
             <Route
               path="/requests"
               element={
@@ -48,7 +48,7 @@ const Main = () => {
               }
             />
 
-            {/* Staff */}
+            {/* this is staff routes */}
             <Route
               path="/staff/requests"
               element={
@@ -58,7 +58,7 @@ const Main = () => {
               }
             />
 
-            {/* Admin */}
+            {/* admin routes */}
             <Route
               path="/admin/requests"
               element={
@@ -69,7 +69,7 @@ const Main = () => {
             />
           </Route>
 
-          {/* -------- ROUTES WITHOUT NAVBAR + FOOTER -------- */}
+          
           <Route
             path="/requests/new"
             element={
@@ -87,7 +87,7 @@ const Main = () => {
             }
           />
 
-          {/* -------- PUBLIC ROUTES -------- */}
+         
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
           <Route path="/login" element={<LoginForm />} />

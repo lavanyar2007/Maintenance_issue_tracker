@@ -1,13 +1,9 @@
 import { Link } from "react-router";
-import  { useEffect } from "react";
-
-
-
+import { useEffect } from "react";
+import { FaTools } from "react-icons/fa";
 
 const Home = () => {
-
   useEffect(() => {
-    // Clear login data whenever Home page is visited
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("role");
     sessionStorage.removeItem("isLoggedIn");
@@ -15,40 +11,90 @@ const Home = () => {
 
   return (
     <div
-      className="h-screen bg-cover bg-center relative"
+      className="relative min-h-screen flex items-center justify-center bg-cover bg-center"
       style={{ backgroundImage: "url('/bg1.jpg')" }}
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-rose-800/50 backdrop-blur-[2px]"></div>
+      {/* Cinematic overlay */}
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-[1.5px]" />
 
-      {/* Center content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4 space-y-6">
-        <h1 className="text-5xl md:text-6xl font-extrabold text-rose-300 drop-shadow-lg mb-4">
-          Maintenance Issue Tracker
+      {/* Glass Card */}
+      <div
+        className="
+          relative z-10
+          w-[92%] max-w-sm
+          rounded-2xl
+          bg-slate-900/50
+          backdrop-blur-xl
+          border border-white/15
+          shadow-2xl
+          px-8 py-9
+          text-center
+          transition-all duration-300
+          hover:scale-[1.01]
+        "
+      >
+        {/* Icon */}
+        <div
+          className="
+            mx-auto mb-6
+            flex h-14 w-14 items-center justify-center
+            rounded-xl
+            bg-cyan-500/20
+            ring-1 ring-cyan-400/30
+          "
+        >
+          <FaTools className="text-cyan-300 text-2xl" />
+        </div>
+
+        {/* Title */}
+        <h1 className="mb-2 text-3xl font-bold tracking-wide text-white">
+          Track<span className="text-cyan-300">N</span>Fix
         </h1>
-        <p className="text-rose-100 max-w-xl text-lg md:text-xl mb-8 drop-shadow-md">
-          Report issues, track maintenance requests, and manage assignments easily.
+
+        {/* Subtitle */}
+        <p className="mb-8 text-sm leading-relaxed text-slate-300">
+          Seamless maintenance tracking.
+          <br />
+          Report, manage, and resolve.
         </p>
 
-        {/* Center buttons */}
-        <div className="flex flex-col md:flex-row gap-4">
-          <Link
-            to="/login"
-            className="px-6 py-3 rounded-full bg-gradient-to-r from-rose-400 via-rose-500 to-rose-600 text-white font-semibold shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl"
-          >
-            Login
-          </Link>
-          <Link
-            to="/register"
-            className="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 via-red-500 to-rose-500 text-white font-semibold shadow-lg transform transition duration-300 hover:scale-105 hover:shadow-xl"
-          >
-            Sign Up
-          </Link>
-        </div>
-      </div>
+        {/* Primary Button */}
+        <Link
+          to="/register"
+          className="
+            block w-full rounded-xl
+            bg-cyan-600 py-3
+            text-white font-semibold
+            shadow-lg shadow-cyan-500/20
+            transition-all duration-200
+            hover:bg-cyan-500
+            hover:shadow-cyan-500/40
+            active:scale-[0.97]
+          "
+        >
+          Get Started
+        </Link>
 
-      {/* Optional bottom decoration */}
-      <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-rose-900/80 to-transparent"></div>
+        {/* Secondary Button */}
+        <Link
+          to="/login"
+          className="
+            mt-4 block w-full rounded-xl
+            border border-white/10
+            bg-slate-800/70 py-3
+            text-slate-200 font-medium
+            transition-all duration-200
+            hover:bg-slate-700/70
+          "
+        >
+          I already have an account
+        </Link>
+
+        {/* Footer */}
+        <p className="mt-6 text-[11px] leading-relaxed text-slate-400">
+          By continuing, you agree to our Terms and Privacy Policy.
+        </p>
+      </div>
     </div>
   );
 };

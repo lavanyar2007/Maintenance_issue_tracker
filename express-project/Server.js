@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const multer = require("multer"); // ✅ ADD THIS
+const multer = require("multer"); 
 const app = express();
 
 const createDb = require("./config/db");
@@ -32,7 +32,6 @@ app.get("/", (req, res) => {
   res.json({ message: "Hello Express" });
 });
 
-// ✅ ERROR HANDLER (MUST BE HERE)
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
     return res.status(400).json({ success: false, message: err.message });
