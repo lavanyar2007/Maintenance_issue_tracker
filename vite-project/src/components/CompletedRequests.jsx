@@ -45,15 +45,15 @@ return (
     "
   >
    
-    <div className="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+    <div className="absolute inset-0 bg-black/20 backdrop-blur-xs"></div>
 
     
     <div className="relative max-w-7xl mx-auto px-6 pt-12">
 
-      {/* 🔥 TOP SUMMARY SECTION */}
+   
       <div className="grid md:grid-cols-2 gap-8 mb-12">
 
-        {/* LEFT – TOTAL COMPLETED */}
+      
         <div
           className="
             bg-gradient-to-br from-cyan-600/90 to-cyan-700/90
@@ -96,7 +96,7 @@ return (
           </div>
         </div>
 
-        {/* RIGHT – ABOUT WEBSITE */}
+       
         <div
           className="
             bg-white/20 backdrop-blur-xl
@@ -132,7 +132,7 @@ return (
         </div>
       </div>
 
-      {/* PAGE TITLE */}
+      
       <div className="flex items-center gap-3 mb-8 text-white">
         <FaClipboardCheck className="text-cyan-300 text-3xl" />
         <h1 className="text-3xl font-bold drop-shadow">
@@ -140,14 +140,14 @@ return (
         </h1>
       </div>
 
-      {/* LOADING */}
+   
       {loading && (
         <p className="text-center text-cyan-200 animate-pulse">
           Loading completed requests...
         </p>
       )}
 
-      {/* EMPTY STATE */}
+      
       {!loading && requests.length === 0 && (
         <div
           className="
@@ -166,7 +166,7 @@ return (
         </div>
       )}
 
-      {/* COMPLETED CARDS */}
+      
       {!loading && requests.length > 0 && (
         <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
           {requests.map((req) => (

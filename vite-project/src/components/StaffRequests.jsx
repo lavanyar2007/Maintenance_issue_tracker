@@ -59,9 +59,9 @@ const StaffRequests = () => {
   const completed = requests.filter(r => r.status === "completed").length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-sky-100 px-6 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-teal-50 to-sky-50 px-6 py-12">
 
-      {/* 🔥 TOP BIG STATS CONTAINER */}
+     
       <div
         className="
           max-w-6xl mx-auto mb-16

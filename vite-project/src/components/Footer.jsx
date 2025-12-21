@@ -12,7 +12,7 @@ const Footer = () => {
     >
       <div className="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
         
-        {/* Brand & Social */}
+       
         <div className="space-y-3">
           <h2 className="text-3xl font-bold tracking-wide text-white drop-shadow-md">
             Maintenance Tracker
@@ -49,7 +49,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Menu */}
+      
         <div>
           <h3 className="font-semibold text-lg mb-4 text-slate-100">
             Menu
@@ -78,7 +78,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Account */}
+       
         <div>
           <h3 className="font-semibold text-lg mb-4 text-slate-100">
             Account
@@ -107,7 +107,6 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Resources */}
         <div>
           <h3 className="font-semibold text-lg mb-4 text-slate-100">
             Resources
@@ -137,7 +136,7 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      
       <div className="border-t border-cyan-700/50 text-center py-4 text-sm text-cyan-200">
         &copy; {new Date().getFullYear()} Maintenance Tracker. Built with ❤️ by{" "}
         <a

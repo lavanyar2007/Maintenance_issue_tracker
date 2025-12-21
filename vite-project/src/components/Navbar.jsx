@@ -21,7 +21,7 @@ const Navbar = () => {
       className="
         sticky top-0 z-50 w-full h-20
         px-8 flex items-center justify-between
-        bg-cyan-900/90 backdrop-blur-xl
+        bg-cyan-800/90 backdrop-blur-xl
         border-b border-cyan-700/60
         shadow-lg
       "
@@ -30,12 +30,17 @@ const Navbar = () => {
       <div
         onClick={() => navigate("/home")}
         className="
-          text-white text-3xl font-bold tracking-wide
+          flex items-center gap-2
           cursor-pointer select-none
           hover:scale-105 transition-transform
         "
       >
-        Solver
+        <span className="text-cyan-400 text-3xl font-extrabold tracking-tight">
+          HL
+        </span>
+        <span className="text-white text-lg font-semibold tracking-wide">
+          Maintenance
+        </span>
       </div>
 
       {/* Navigation Links */}
